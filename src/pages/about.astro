@@ -1,0 +1,21 @@
+---
+import Page from "../layouts/Page.astro";
+import AuthorLine from "../components/AuthorLine.astro";
+import { author } from "../site";
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: author.realName,
+  alternateName: author.id,
+  url: new URL("/about/", Astro.site).href,
+  sameAs: [author.profileUrl],
+  description: author.about,
+};
+---
+
+<Page title={`${author.realName} (@${author.id})`} description={author.about}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
+  <h1>{author.realName} (@{author.id})</h1>
+  <p>{author.about}</p>
+</Page>

@@ -1,0 +1,39 @@
+---
+import { render } from "astro:content";
+import Page from "./Page.astro";
+import AuthorLine from "../components/AuthorLine.astro";
+import { type Article, isoDate, lastChanged, markdownPath } from "../articles";
+
+interface Props {
+  article: Article;
+  offersMarkdown: boolean;
+}
+
+const { article, offersMarkdown } = Astro.props;
+const { Content } = await render(article);
+const written = article.data.date;
+const changed = lastChanged(article);
+---
+
+<Page
+  title={article.data.title}
+  description={article.data.description}
+  markdownPath={offersMarkdown ? markdownPath(article) : undefined}
+>
+  <article>
+    <header>
+      <h1>{article.data.title}</h1>
+      <AuthorLine />
+      <p class="dates">
+        쓴 날 <time datetime={isoDate(written)}>{isoDate(written)}</time>
+        {changed.getTime() !== written.getTime() && (
+          <>
+            {" · 고친 날 "}
+            <time datetime={isoDate(changed)}>{isoDate(changed)}</time>
+          </>
+        )}
+      </p>
+    </header>
+    <Content />
+  </article>
+</Page>

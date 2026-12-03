@@ -1,0 +1,10 @@
+---
+import ArticlePage from "../../layouts/ArticlePage.astro";
+import { articlePaths, type Article } from "../../articles";
+
+export const getStaticPaths = () => articlePaths("work");
+
+const { article } = Astro.props as { article: Article };
+---
+
+<ArticlePage article={article} offersMarkdown={true} />
