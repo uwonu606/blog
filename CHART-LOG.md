@@ -25,3 +25,12 @@
 - 2026-12-03 한 것: co-write 로 첫 글을 다시 썼다. 인사이트는 사용자가 고른 "(다) 뿌리는 흩어짐", 계기는 사용자의 말, 발판과 남길 사실은 사용자가 "제안해줘" 로 맡겨 agent 가 정했다 → build 성공, 기능 넷(그림 글자 2, 끼운 HTML 1, 표 1, code block 1) 나옴. 독자 테스트 subagent 1회, 지적 가운데 이해를 바꾸는 것을 고쳤다. 사용자의 말은 `~/co-write/2026-12-03-auto-memory-misses-stale-memory.md` 에 남겼다
 - 2026-12-03 한 것: 사용자가 "글 쓰는 방법이나 이런 건 고쳐야겠지만 일단 push까지 진행." 이라고 해, 첫 글과 글쓰기 원칙을 commit 하고 `skeleton` 을 `main` 에 합쳐 push 하려 했다. 그 사이 사용자가 "커밋을 아예 다 밀고 처음부터 하면 어때?" 라고 해 push 를 멈추고, 지금 tree 를 의미 단위 commit 으로 다시 쌓은 branch `fresh-history` 를 만들었다
 - 2026-12-03 한 것: 사용자가 force push 에 "가" 로 답해 `fresh-history` 를 `git push --force-with-lease=main:dffb448` 로 GitHub `main` 에 올리고, 로컬 `main` 을 새 이력에 맞췄다 → `origin/main` 이 `65323d9` 이고 그 tree 가 `skeleton` 의 tree 와 같았다. 로컬 branch `skeleton`·`fresh-history` 는 지웠다
+- 2026-12-04 한 것: 조사 권고를 co-write(두 규칙)와 글쓰기 지침·`DESIGN.md`(나머지)로 나눠 넣었다. co-write 변경은 `uwonu606/claude-skills` 의 `main` 에 merge 하고 push 했다 → `git status -sb` 가 `main...origin/main` 으로 앞서지 않음을 찍었다. 문서를 돌려 보는 시험은 하지 않았다
+- 2026-12-04 한 것: co-write 로 첫 글을 고친 지침에 맞춰 다시 썼고 `.sr-only` CSS 를 더했다 → `npm run build` 성공, 각주 둘이 그려지고 영어 각주 제목에 `sr-only` 가 붙는다. 숫자 토큰이 고치기 전과 같다. 독자 테스트 1회, 지적 여섯을 고쳤고 다시 돌리지는 않았다
+- 2026-12-04 틀린 것: 첫 글을 처음 고칠 때 제목을 "auto memory 는 같은 사실을 여러 기억 파일에 적고" 로 써서 시험보다 넓게 말했고, 둘째 문단에 "lab 스크립트의 출력에서 왔다" 를 실제 모델로 잰 표 앞에 두어 둘을 섞었다 → 독자 테스트 subagent 가 짚었다 · 원인: 지침의 "구체적인 제목"에 맞추느라 시험한 조건(중복을 미리 심어 둠)을 제목에서 뺐다(추정)
+- 2026-12-04 한 것: 사용자가 정할 것 둘에 "1 (가)", "2 (나)" 로 답했다. 첫 글의 다음 걸음 첫 줄을 독자도 해 볼 수 있는 셈 걸음으로 옮겨 적었다 → `npm run build` 성공. 독자 테스트는 다시 돌리지 않았다
+- 2026-12-04 한 것: 사용자가 다듬은 첫 글이 아직 AI 스럽다며 지우고 새 글("내가 왜 Claude Code auto memory에 불편함을 느꼈는지")을 쓰자고 했다. co-write 1·2단계로 독자와 할 일, 빈칸 질문을 보냈다 → 작성함
+- 2026-12-04 한 것: 옛 첫 글을 지우고 새 글 `src/content/notes/auto-memory-hard-to-manage.md` 를 co-write 로 썼다. 글을 쓸 때 글쓰기 지침이 context 에 실린 것을 보았다(파일을 쓴 뒤 실림. 뼈대 단계에는 실리지 않았다) → build 성공, 독자 테스트 1회, git 장면의 빈칸 셋을 사용자에게 물음
+- 2026-12-04 한 것: 사용자의 둘째 되물음 답(규칙을 한 프로젝트에서 바꾼 것 같다, git 계정·remote·SSH·GitHub/GitLab·인증, 그때는 못 찾고 나중에 유추)을 새 글에 넣었다 → build 성공, 독자 테스트 2회째의 할 일이 노린 것과 같았고 지적을 고쳤다. 고친 판은 다시 읽히지 않았다
+- 2026-12-04 한 것: 바꾼 git 규칙은 auto memory 의 기억으로만 있었다는 사용자의 답("1 ㄱ")을 새 글 git 절에 넣었다 → build 성공
+- 2026-12-04 한 것: 사용자가 새 첫 글을 읽고 "그림 설명이 없긴한데 아까보다는 나아 지금 껄로 올려" 라고 해, 글쓰기 지침·`DESIGN.md`, 각주 CSS, 첫 글 바꾸기, 지도와 기록을 commit 넷으로 나눠 GitHub `main` 에 push 했다 → push 전 `npm run build` 성공(쪽 4개, 새 글의 HTML 쪽과 `.md` 판 나옴), 저장소 파일에 `/home/` 이 없다는 grep 이 빈 출력. preflight 판정 문서는 내지 않았다
