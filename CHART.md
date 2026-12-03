@@ -2,7 +2,7 @@
 
 고쳐 그린 날: 2026-12-03
 
-**지금**: 범위의 할 일 여덟이 모두 됐다. 첫 글을 co-write 로 다시 써 함께 commit 했다. 사용자가 push 를 시켰고, 그 직후 지난 commit 을 밀고 이력을 처음부터 다시 쌓자고 해서, 새 이력을 로컬 branch `fresh-history` 에 만들어 원격 `main` 에 덮어쓸지 묻는 중이다.
+**지금**: 범위의 할 일 여덟이 모두 됐다. 첫 글을 co-write 로 다시 써 함께 commit 했다. 사용자가 지난 commit 을 밀고 이력을 처음부터 다시 쌓자고 해서, 지금 파일을 의미 단위 commit 아홉으로 다시 쌓아 GitHub `main` 에 force push 했다.
 
 **다음 걸음**: 사용자가 "글 쓰는 방법이나 이런 건 고쳐야겠지만" 이라고 한 대로, 글쓰기 지침과 첫 글을 고칠 것이 남았다. 무엇을 고칠지는 사용자의 말을 받아 정한다. 도메인 구입과 첫 배포는 이번 범위 밖이다.
 
@@ -24,7 +24,7 @@
 | 시안 front, 시안 look | 이번에 만든 시안 둘. front 는 첫 화면과 products 자리, look 은 겉모습. 저장소 옆 복사본 폴더 `../blog-sketch-front/`, `../blog-sketch-look/` 에 있다 |
 | preflight | chart 가 만든 것을 내보내기(commit 해서 main 에 합치기) 전에 넘기는 점검 단계(skill) |
 | subagent | agent 가 일 하나를 따로 맡긴 다른 AI 작업자. 첫 글의 초안을 썼다 |
-| branch `skeleton` | 블로그 저장소에서 뼈대·첫 글·문서 반영을 담은 작업 갈래. 아직 commit 하지 않았다 |
+| branch `skeleton` | 블로그 저장소에서 뼈대·첫 글·문서 반영을 담았던 작업 갈래. 내용은 새 이력으로 다시 쌓아 `main` 에 넣고 지웠다 |
 | Sätteri | Astro 7 의 기본 Markdown 처리기. 그림 글자 뽑기를 이 처리기의 plugin 으로 붙였다 |
 | diagrams.net viewer | draw.io 그림을 웹에서 그려 보이는 공식 viewer. `.drawio.svg` 를 다시 읽는지 볼 때 썼다 |
 | 바탕, slop | 바탕은 확인을 거쳐 그 위에 지어도 되는 것, slop 은 빠르게 만들어 확인하지 않은 것 |
@@ -96,15 +96,15 @@ AI 에 잘 찾히는 법과 블로그의 구조를 정해 두고, 블로그를 �
 
 | 만든 것 | 어느 쪽 | 확인한 것과 확인하지 않은 것 | 내보내기 전에 |
 |---|---|---|---|
-| 설계 문서 `DESIGN.md`, `README.md`, `GLOSSARY.md`, `CLAUDE.md` (branch `skeleton`, commit 하지 않음) | 바탕 | 2026-12-03 에 이전 issue 의 결정, 뼈대, 고른 시안을 넣었고 `docs/decisions.md`·`docs/open-questions.md`·중간 문서를 지웠다. 낡은 말 grep 이 빈 출력이고, preflight 에서 `DESIGN.md` 를 읽어 정한 것 절과 어긋나는 줄이 없는 것을 보았다. 블로그 주인은 읽지 않았다. `docs/research.md` 는 고치지 않았고 다시 확인하지 않았다 | 그대로 둔다 |
-| 로컬 뼈대: `package.json`, `astro.config.mjs`, `src/`, `public/robots.txt` (branch `skeleton`, commit 하지 않음) | 바탕 | `npm run build` 가 성공했다. 시험 글로 notes·work·products 쪽, `.md` 판(머리말+본문 그대로), canonical, `lang="ko"`, meta description, 고친 날, sitemap `lastmod`, RSS, about 의 `Person` JSON-LD 를 dist 에서 보았다. 대문자 파일 이름이 소문자 slug 가 되는 것도 보았다. 브라우저로 열어 보지 않았고, 타입 검사(`astro check`)는 돌리지 않았다. 배포 환경(Cloudflare Pages)의 `.md` `Content-Type` 은 볼 수 없었다 | 그대로 둔다 |
+| 설계 문서 `DESIGN.md`, `README.md`, `GLOSSARY.md`, `CLAUDE.md` (GitHub `main` 에 있음) | 바탕 | 2026-12-03 에 이전 issue 의 결정, 뼈대, 고른 시안을 넣었고 `docs/decisions.md`·`docs/open-questions.md`·중간 문서를 지웠다. 낡은 말 grep 이 빈 출력이고, preflight 에서 `DESIGN.md` 를 읽어 정한 것 절과 어긋나는 줄이 없는 것을 보았다. 블로그 주인은 읽지 않았다. `docs/research.md` 는 고치지 않았고 다시 확인하지 않았다 | 그대로 둔다 |
+| 로컬 뼈대: `package.json`, `astro.config.mjs`, `src/`, `public/robots.txt` (GitHub `main` 에 있음) | 바탕 | `npm run build` 가 성공했다. 시험 글로 notes·work·products 쪽, `.md` 판(머리말+본문 그대로), canonical, `lang="ko"`, meta description, 고친 날, sitemap `lastmod`, RSS, about 의 `Person` JSON-LD 를 dist 에서 보았다. 대문자 파일 이름이 소문자 slug 가 되는 것도 보았다. 브라우저로 열어 보지 않았고, 타입 검사(`astro check`)는 돌리지 않았다. 배포 환경(Cloudflare Pages)의 `.md` `Content-Type` 은 볼 수 없었다 | 그대로 둔다 |
 | 첫 화면·products 쪽·겉모습: `src/pages/index.astro`, `src/pages/products/index.astro`, `src/components/ArticleList.astro`, `src/styles/global.css`, `Page.astro` 의 링크 줄 | 바탕 | build 뒤 첫 화면 h2 차례, `main` 뒤 링크 줄, 어두운 화면 CSS 를 보았다. headless 브라우저로 밝은·어두운·390px 폭을 찍었고 가로로 넘치지 않았다. 시험 글로 목록이 찼을 때도 보았다. macOS·Windows 글꼴과 색 대비는 보지 않았다 | 그대로 둔다 |
 | 그림 글자 뽑기: `src/drawingText.ts`, `public/drawings/*.drawio.svg` | 바탕 | 시험 글로 build 해서, 단독 줄의 그림 아래에만 `<details>` 가 붙고 문단 속 그림에는 붙지 않는 것, HTML 쪽과 `.md` 판의 글자가 같은 것을 보았다. 그림 두 장의 글자가 learn 노트의 `.drawio` 원본과 같다. diagrams.net viewer 가 두 `.drawio.svg` 를 읽어 그렸고, 원본을 품지 않은 svg 는 같은 viewer 에서 실패했다. headless 브라우저에서 그림 뒤 바탕이 흰색으로 계산됐다. draw.io desktop 에서 열어 고쳐 저장해 보지는 않았다 | 그대로 둔다 |
 | 시안 front `../blog-sketch-front/` (고른 나만 남김) | slop | 고른 쪽을 블로그 저장소에 굳혔다. 남은 폴더에는 지어낸 글 넷이 있다. 문서는 `SKETCH-front.md` | 버릴 것. 저장소 밖 폴더라 내보내지 않는다 |
 | 시안 look `../blog-sketch-look/` (고른 가만 남김) | slop | 고른 쪽을 블로그 저장소에 굳혔다. 문서는 `SKETCH-look.md` | 버릴 것. 저장소 밖 폴더라 내보내지 않는다 |
 | 글쓰기 지침 `.claude/rules/writing.md` | slop | 머리의 `paths` 와 글의 틀·정직하게 쓰는 규칙이 있는 것을 읽었다. 글을 쓰는 session 에서 이 파일이 실제로 실리는지는 보지 않았다 | 그대로 둔다(agent 가 정함, branch `skeleton` 에 commit). 다음에 글을 쓰는 session 에서 실리는지 먼저 본다 |
 | 조사 branch `research/ai-agent-engineer`, `research/implementation-rules`, `research/cloudflare-bot-logs` | 바탕 | origin 에 있는 것을 `git ls-remote` 로 보았다. 안의 문서는 이전 issue 의 요약으로만 읽었고 열어 보지 않았다 | 그대로 둔다(병합하지 않는다) |
-| 첫 글 `src/content/notes/auto-memory-misses-stale-memory.md` (co-write 로 다시 씀, `main` 에 push) | slop | 인사이트·계기는 사용자의 말이고, 발판과 남길 사실은 사용자가 맡겨 agent 가 정했다. 숫자를 원문(`auto-memory.md:116`, `direction.md:85`, `old_values.py:16-17,116-120`)과 다시 대 보았고, build 해 기능 넷이 나왔다. 독자 테스트 subagent 를 한 번 돌렸다. 사용자는 "글 쓰는 방법이나 이런 건 고쳐야겠지만" 이라고 했다 | 고칠 것. 사용자의 말을 받아 고친다 |
+| 첫 글 `src/content/notes/auto-memory-misses-stale-memory.md` (co-write 로 다시 씀, GitHub `main` 에 있음) | slop | 인사이트·계기는 사용자의 말이고, 발판과 남길 사실은 사용자가 맡겨 agent 가 정했다. 숫자를 원문(`auto-memory.md:116`, `direction.md:85`, `old_values.py:16-17,116-120`)과 다시 대 보았고, build 해 기능 넷이 나왔다. 독자 테스트 subagent 를 한 번 돌렸다. 사용자는 "글 쓰는 방법이나 이런 건 고쳐야겠지만" 이라고 했다 | 고칠 것. 사용자의 말을 받아 고친다 |
 
 ## 지나온 길
 
@@ -114,6 +114,7 @@ AI 에 잘 찾히는 법과 블로그의 구조를 정해 두고, 블로그를 �
 |---|---|---|---|---|
 | 2026-11-30 | about 의 포부를 "agentic engineer"로 적었다 | "AI agent engineer"로 바꿨다 | 사용자가 브라우저 도구와 개인 비서 AI 도 만들고 있다고 말했고, 그것까지 덮는 말이 필요했다 | 사용자 |
 | 2026-12-03 | 첫 글은 블로그 주인이 읽고 고친 뒤 commit 한다(agent 가 정함) | 지금 판으로 commit 하고 push 한 뒤 고친다 | 사용자가 "일단 push까지 진행" 이라고 했다 | 사용자 |
+| 2026-12-03 | `main` 의 이력(commit 19개)을 두고 branch `skeleton` 을 합친다 | 이력을 처음부터 의미 단위 commit 아홉으로 다시 쌓아 force push 했다 | 사용자가 이전 commit 이 의미 없어 보인다고 했다 | 사용자 |
 | 2026-11-30 | 도메인을 뼈대 전에 산다 | 첫 배포 전에 사고, 그 전엔 로컬에서만 본다 | 사용자가 "지금 뺏길 일은 없을거 같아"라고 보았다 | 사용자 |
 | 2026-11-30 | 재는 질문 목록을 이번에 정한다 | 공개할 때 정한다 | 블로그가 없어 잴 것이 없었다 | 사용자 |
 | 2026-11-30 | 첫 노트를 공개 위험과 덜어낼 것이 작은 것으로 고른다 | 블로그 기능을 써서 확인하기 분명한 것으로 고른다 | 사용자가 노트를 고른 뒤 고쳐 말했다 | 사용자 |
@@ -151,6 +152,7 @@ AI 에 잘 찾히는 법과 블로그의 구조를 정해 두고, 블로그를 �
 | 한 일에는 써 보고 버린 일과, 여럿이 한 일 가운데 내 몫이 든다. 해 본 것 없는 의견 글은 빠진다 | "Q3 a와b" |
 | 내가 시켜 AI 가 쓴 글도 내 글이다. 저자 줄은 나 하나다 | "Q4 내가 시킨 일은 내가 쓴거야. AI가 쓴 것도 내가 쓴 것." |
 | 글은 한 일(경험)과 그 일에서 얻은 인사이트(어떻게 해석하는지)를 쓰고, 결론이 없어도 끝에 독자가 다음으로 넘어갈 발판(고를 수 있는 다음 걸음)을 둔다 | "블로그에 남기는 글은 경험이고, 이에서 얻은 인사이트를 말하는거야. 했던 것은 경험이고 그것에 대해 인사이트를 어떻게 해석하는지가 블로거에 대한 매력이야." "다음 액션(방향)이 꼭 정해지지 않아도 돼. 파인만이 말한 것처럼 결론이 나올 필요는 없어. 그 대신 다음으로 넘어갈 수 있는 발판들은 줘야 해. 최소한 발판, 선택할 수 있는 아이템이 되어야 해." (2026-12-03) |
+| `main` 의 이전 commit 을 밀고, 지금 파일을 의미 단위 commit 으로 처음부터 다시 쌓아 force push 한다 | "그리고 커밋을 아예 다 밀고 처음부터 하면 어때? 이전 커밋은 의미 없어보여서", force push 를 묻자 "가" (2026-12-03) |
 | 첫 글을 고치기 전에 지금 판으로 `main` 에 합쳐 GitHub 에 push 한다 | "글 쓰는 방법이나 이런 건 고쳐야겠지만 일단 push까지 진행." (2026-12-03) |
 | 글은 정직하게 쓴다 | "Q5 정직하게 쓰자. 없는 일은 없다고, 다만 고려해봐야 한다면 적을거야. 파인만의 가르침처럼" |
 | 이름은 실명 `유원우` 이고, 영어 표기 대신 아이디 `uwonu606` 을 곁에 적는다 | "Q1 실명", "Q4 유원우", "Q2 uwonu606, 영어 표기 대신 아이디를 적자", "Q3 아이디" |
@@ -228,12 +230,15 @@ AI 에 잘 찾히는 법과 블로그의 구조를 정해 두고, 블로그를 �
 | 2026-12-03 시안을 굳히고 preflight 판정을 냄 | 8 | 3 | 4 | 249 |
 | 2026-12-03 preflight 의 고른 것을 넣고 commit 함 | 8 | 0 | 4 | 248 |
 | 2026-12-03 첫 글을 co-write 로 다시 쓰고 push 를 멈춤 | 8 | 0 | 4 | 253 |
+| 2026-12-03 이력을 다시 쌓아 main 에 force push 함 | 8 | 0 | 4 | 258 |
 
 2026-12-03 시안 둘을 보인 멈춤에서 늘었다. 정할 것은 시안이 낸 셋이고, slop 은 시안 둘·첫 글·고친 설계 문서다. 줄 수는 `docs/decisions.md` 의 두 표를 정한 것 절로 옮기고 이번 걸음의 agent 결정을 더해 늘었다. 정할 것 셋이 정해지고 시안을 굳히면 slop 둘이 줄어든다.
 
 2026-12-03 preflight 멈춤에서 줄 수가 9 늘었다. "권장으로 진행"으로 받은 시안 결정 셋과 굳히며 정한 것 넷을 agent 가 정한 것에 더했다. slop 넷 가운데 시안 폴더 둘은 저장소 밖이라 내보내지 않으며, 지우면 만든 것에서 두 줄이 준다.
 
 2026-12-03 push 멈춤에서 줄 수가 2 늘었다. 사용자가 고른 것에 글의 원칙과 push 결정을, 지나온 길에 첫 글을 올리는 때가 바뀐 줄을 더했고, 대신 agent 가 정한 것에서 한 줄을 뺐다.
+
+2026-12-03 force push 멈춤에서 줄 수가 2 늘었다. 사용자가 고른 것과 지나온 길에 이력을 다시 쌓은 결정을 한 줄씩 더했다.
 
 ## 다른 문서
 
