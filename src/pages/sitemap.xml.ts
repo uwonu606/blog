@@ -6,6 +6,8 @@ import { htmlPath, isoDate, lastChanged } from "../articles";
 export async function GET({ site }: APIContext) {
   const articles = (await Promise.all(articleKinds.map((kind) => getCollection(kind)))).flat();
   const urls = [
+    { loc: new URL("/", site), lastmod: undefined },
+    { loc: new URL("/products/", site), lastmod: undefined },
     { loc: new URL("/about/", site), lastmod: undefined },
     ...articles.map((article) => ({
       loc: new URL(htmlPath(article), site),

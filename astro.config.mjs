@@ -7,6 +7,7 @@ export default defineConfig({
   trailingSlash: "always",
   build: { inlineStylesheets: "never" },
   markdown: {
+    shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
     processor: satteri({ mdastPlugins: [drawingTextPlugin] }),
   },
 });

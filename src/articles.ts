@@ -23,3 +23,8 @@ export async function articlePaths(kind: ArticleKind) {
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
+
+export async function newestFirst(kind: ArticleKind): Promise<Article[]> {
+  const entries = await getCollection(kind);
+  return entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+}

@@ -1,0 +1,20 @@
+---
+import Page from "../layouts/Page.astro";
+import ArticleList from "../components/ArticleList.astro";
+import { author } from "../site";
+import { newestFirst } from "../articles";
+
+const work = await newestFirst("work");
+const notes = await newestFirst("notes");
+---
+
+<Page title={`${author.realName} (@${author.id})`} description={author.about}>
+  <h1>{author.realName} (<a href={author.profileUrl}>@{author.id}</a>)</h1>
+  <p class="author-about">{author.about}</p>
+  <h2>work: 만든 것과 해 본 것</h2>
+  {work.length > 0 ? <ArticleList articles={work} /> : <p>아직 올린 글이 없다.</p>}
+  <h2>notes: 배우며 막힌 것과 해 본 것</h2>
+  {notes.length > 0 ? <ArticleList articles={notes} /> : <p>아직 올린 글이 없다.</p>}
+  <h2>products</h2>
+  <p>아직 내놓은 제품이 없다. 제품이 생기면 <a href="/products/">products</a> 에 하나씩 올린다.</p>
+</Page>

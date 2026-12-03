@@ -27,5 +27,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <main>
       <slot />
     </main>
+    <nav class="site-links">
+      <a href="/">처음</a> · <a href="/products/">products</a> · <a href="/about/">about</a> · <a href="/rss.xml">RSS</a>
+    </nav>
   </body>
 </html>

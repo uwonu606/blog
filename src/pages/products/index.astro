@@ -1,0 +1,17 @@
+---
+import Page from "../../layouts/Page.astro";
+import ArticleList from "../../components/ArticleList.astro";
+import { author } from "../../site";
+import { newestFirst } from "../../articles";
+
+const products = await newestFirst("products");
+---
+
+<Page title={`products · ${author.realName} (@${author.id})`} description={`${author.realName} (@${author.id}) 가 내놓은 제품`}>
+  <h1>products</h1>
+  {products.length > 0 ? (
+    <ArticleList articles={products} />
+  ) : (
+    <p>아직 내놓은 제품이 없다. 지금 만들고 있는 것은 <a href="/">work 기록</a>에 있다.</p>
+  )}
+</Page>
