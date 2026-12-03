@@ -34,3 +34,4 @@
 - 2026-12-04 한 것: 사용자의 둘째 되물음 답(규칙을 한 프로젝트에서 바꾼 것 같다, git 계정·remote·SSH·GitHub/GitLab·인증, 그때는 못 찾고 나중에 유추)을 새 글에 넣었다 → build 성공, 독자 테스트 2회째의 할 일이 노린 것과 같았고 지적을 고쳤다. 고친 판은 다시 읽히지 않았다
 - 2026-12-04 한 것: 바꾼 git 규칙은 auto memory 의 기억으로만 있었다는 사용자의 답("1 ㄱ")을 새 글 git 절에 넣었다 → build 성공
 - 2026-12-04 한 것: 사용자가 새 첫 글을 읽고 "그림 설명이 없긴한데 아까보다는 나아 지금 껄로 올려" 라고 해, 글쓰기 지침·`DESIGN.md`, 각주 CSS, 첫 글 바꾸기, 지도와 기록을 commit 넷으로 나눠 GitHub `main` 에 push 했다 → push 전 `npm run build` 성공(쪽 4개, 새 글의 HTML 쪽과 `.md` 판 나옴), 저장소 파일에 `/home/` 이 없다는 grep 이 빈 출력. preflight 판정 문서는 내지 않았다
+- 2026-12-04 한 것: 사용자가 "정리하고 푸쉬" 라고 해, `PREFLIGHT-skeleton.md` 를 `.gitignore` 에 넣고 로컬 branch `worktree-agent-*` 셋을 지웠다. 셋은 force push 전의 옛 이력에 있었고, 그 가운데 하나에만 있던 `GLOSSARY.md` 의 이름 정의는 지금 `main` 에도 같은 뜻으로 있다 → `git status --short` 가 빈 출력. 조사 branch 셋은 그대로 두었다
