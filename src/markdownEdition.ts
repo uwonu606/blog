@@ -1,5 +1,6 @@
 import type { APIContext } from "astro";
 import { author } from "./site";
+import { withDrawingText } from "./drawingText";
 import { type Article, htmlPath, isoDate, lastChanged } from "./articles";
 
 export function markdownEdition({ props, site }: APIContext): Response {
@@ -13,7 +14,7 @@ export function markdownEdition({ props, site }: APIContext): Response {
     `- 원문: ${new URL(htmlPath(article), site)}`,
     "",
   ].join("\n");
-  return new Response(`${header}\n${article.body ?? ""}`, {
+  return new Response(`${header}\n${withDrawingText(article.body ?? "")}`, {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });
 }
