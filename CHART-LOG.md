@@ -1,0 +1,26 @@
+# 기록: 개인 블로그를 설계하고 만들어 두기
+
+- 2026-12-03 한 것: 이전 GitHub issue #1~#13 의 본문과 comment 를 읽고, 쓸 결정을 `CHART.md` 의 정한 것 절과 `docs/carried-from-issues.md` 로 옮겼다 → 작성함. 옮긴 것과 issue 원문을 줄마다 대조하지는 않았다
+- 2026-12-03 한 것: issue #1~#13 을 `gh issue delete` 로 지웠다 → `gh issue list --repo uwonu606/blog --state all --json number` 가 0개, `gh issue view 1` 이 "Could not resolve to an issue" 를 찍었다
+- 2026-12-03 한 것: 지도 초안 `CHART.md` 를 썼다 → `scripts/size.py` 로 크기를 재고 첫 행을 더했다
+- 2026-12-03 한 것: 사용자가 정할 것 1 에 "(나)"로 답해, 범위를 로컬 뼈대·글쓰기 지침·첫 노트 build 까지로 고쳤다 → `CHART.md` 의 정한 것과 지나온 길에 넣었다
+- 2026-12-03 한 것: 로컬 Astro 뼈대를 branch `skeleton` 에 만들었다 → `npm run build` 성공. 시험 글로 notes·work·products 쪽과 `.md` 판, sitemap, RSS, about 을 dist 에서 보았다
+- 2026-12-03 틀린 것: `markdown.remarkPlugins` 로 그림 글자 plugin 을 걸었다 → build 가 "Sätteri is the default Markdown processor" 오류로 멈췄다 · 원인: Astro 7 은 기본 처리기가 Sätteri 이고 remark plugin 을 돌리지 않는다(오류 문구로 확인)
+- 2026-12-03 한 것: 그림 글자 뽑기와 `.drawio.svg` 두 장을 만들었다 → 시험 글로 build 해 HTML 쪽과 `.md` 판의 `<details>` 글자가 같고 원본 `.drawio` 의 글자와 같은 것을 보았다
+- 2026-12-03 한 것: 글쓰기 지침 `.claude/rules/writing.md` 를 썼다 → `paths` 와 규칙 네 줄을 grep 으로 보았다
+- 2026-12-03 한 것: 정한 결정을 `DESIGN.md`·`README.md`·`GLOSSARY.md`·`CLAUDE.md` 에 넣고 `docs/decisions.md`·`docs/open-questions.md` 를 지웠다(표는 `CHART.md` 로 옮김) → 낡은 말 grep 이 아무것도 찍지 않았다. `docs/carried-from-issues.md` 는 첫 노트가 끝날 때까지 남긴다
+- 2026-12-03 한 것: 첫 글 `src/content/notes/auto-memory-misses-stale-memory.md` 를 subagent 가 쓰고 agent 가 검토했다 → 숫자와 횟수를 근거 파일과 대 보았다. build 해 첫 노트의 기능 확인 칸을 모두 보았다. headless 브라우저로 그림이 뜨는 것을 찍었고, diagrams.net viewer 가 두 `.drawio.svg` 를 읽었다(원본 없는 svg 는 실패)
+- 2026-12-03 틀린 것: 첫 노트 계획(agent 가 이전 issue 에서 정리)에 "둘째 파일은 아홉 번 모두 놓쳤다"고 적었다 → subagent 가 근거 `auto-memory.md:116` 은 세 번 모두와 아홉 번 가운데 0 의 두 경우라고 짚었다 · 원인: 두 시험을 한 문장으로 합쳐 옮김(확인됨)
+- 2026-12-03 한 것: 중간 문서 `docs/carried-from-issues.md` 를 `DESIGN.md` 와 첫 글에 녹이고 지웠다 → 낡은 말 grep 이 아무것도 찍지 않았다
+- 2026-12-03 한 것: 시안 front(첫 화면 가·나, 빈 products 쪽)와 look(겉모습 가·나·다)을 저장소 옆 복사본 폴더에 만들었다 → build 하고 `astro preview` 로 열어 화면을 찍었다. look 나에서 한글이 serif 로 안 나와 글꼴 이름을 더해 다시 찍었다
+- 2026-12-03 한 것: 사용자가 "권장으로 진행"으로 답해 시안 front 나(products 자리 엶)와 look 가를 골랐다(agent 가 정함). 시안 폴더에서 고르지 않은 시안을 지우고 시안 문서 첫머리를 고른 것으로 고쳤다 → 두 시안 폴더가 다시 build 됐다
+- 2026-12-03 한 것: 고른 시안을 블로그 저장소에 굳혔다(첫 화면, `/products/`, 모든 쪽의 링크 줄, 밝은·어두운 화면, code block 두 테마) → build 성공. headless 브라우저로 밝은·어두운·390px 폭을 찍었고, 시험 글로 work·products 목록이 찬 경우도 보았다
+- 2026-12-03 한 것: 내보내기 전 점검 `PREFLIGHT-skeleton.md` 를 썼다 → `verify.sh` 1회 통과. 부분 여섯 가운데 slop 셋(지도와 기록, 글쓰기 지침, 첫 글). 타입 검사는 임시 TypeScript 를 내려받는 명령이 권한에서 막혀 돌리지 못했다
+- 2026-12-03 틀린 것: `CHART.md` 의 만든 것에 글쓰기 지침을 바탕으로 적었다 → preflight 에서 "이 지침이 실리는지"를 확인한 적이 없다고 드러났다 · 원인: 내용이 있는 것을 grep 으로 본 것을 하기로 한 일(글 쓸 때 읽힌다)의 확인으로 셈(확인됨)
+- 2026-12-03 틀린 것: `CHART.md` 에 이 컴퓨터의 로컬 경로를 8곳 적었다 → preflight 의 grep 이 찾았다. 저장소가 public 이라 commit 하면 공개된다 · 원인: 지도를 저장소에 올릴지 정하기 전에 썼다(확인됨)
+- 2026-12-03 한 것: 사용자가 "권장하는 방향으로 진행"으로 답해 preflight 의 고를 것 셋을 (가) 로 정했다(agent 가 정함). `CHART.md` 의 로컬 경로 8곳을 저장소 기준 상대 경로로 바꿨다 → 두 파일에서 로컬 절대 경로를 찾는 grep 이 둘 다 0 을 찍었다
+- 2026-12-03 한 것: 첫 글과 `PREFLIGHT-skeleton.md` 를 뺀 변경을 branch `skeleton` 에 commit 여섯(chart, site, drawing-text, front, writing-guide, docs)으로 나눠 넣었다 → `git rev-parse HEAD^{tree}` 가 나누기 전에 찍은 tree `1dbdeea` 와 같다. commit 마다 따로 build 해 보지는 않았다
+- 2026-12-03 틀린 것: 첫 글을 subagent 에게 맡기며 co-write skill 을 쓰게 하지 않았고, 검토도 사실 대조만 했다 → 사용자가 "co-write 스킬을 써서 글을 정제한거야??" 라고 물어 드러났다. subagent 기록에 Skill 호출이 없다 · 원인: 글을 사실이 맞는지의 일로만 보고, 사람이 읽을 글을 다듬는 skill 이 있는지 보지 않았다(확인됨)
+- 2026-12-03 한 것: 사용자가 "블로그에 남기는 글은 경험이고, 이에서 얻은 인사이트를 말하는거야" 와 "다음으로 넘어갈 수 있는 발판들은 줘야 해" 로 글의 원칙을 정했다(사용자가 고름). `CHART.md` 정한 것, `DESIGN.md` 글이 지키는 제약, 글쓰기 지침에 넣었다 → 작성함. 첫 글은 co-write 로 다시 다듬기 시작했다
+- 2026-12-03 한 것: co-write 로 첫 글을 다시 썼다. 인사이트는 사용자가 고른 "(다) 뿌리는 흩어짐", 계기는 사용자의 말, 발판과 남길 사실은 사용자가 "제안해줘" 로 맡겨 agent 가 정했다 → build 성공, 기능 넷(그림 글자 2, 끼운 HTML 1, 표 1, code block 1) 나옴. 독자 테스트 subagent 1회, 지적 가운데 이해를 바꾸는 것을 고쳤다. 사용자의 말은 `~/co-write/2026-12-03-auto-memory-misses-stale-memory.md` 에 남겼다
+- 2026-12-03 한 것: 사용자가 "글 쓰는 방법이나 이런 건 고쳐야겠지만 일단 push까지 진행." 이라고 해, 첫 글과 글쓰기 원칙을 commit 하고 `skeleton` 을 `main` 에 합쳐 push 하려 했다. 그 사이 사용자가 "커밋을 아예 다 밀고 처음부터 하면 어때?" 라고 해 push 를 멈추고, 지금 tree 를 의미 단위 commit 으로 다시 쌓은 branch `fresh-history` 를 만들었다
